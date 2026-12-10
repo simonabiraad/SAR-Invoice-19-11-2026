@@ -38,7 +38,7 @@ class DashboardActivity : ComponentActivity() {
             startActivity(Intent(this, NewInvoiceActivity::class.java))
         }
         findViewById<Button>(R.id.btnNewBill).setOnClickListener {
-            startActivity(Intent(this, InvoicesActivity::class.java))
+            startActivity(Intent(this, NewBillActivity::class.java))
         }
         findViewById<Button>(R.id.btnNewExpense).setOnClickListener {
             startActivity(Intent(this, RecordExpenseActivity::class.java))

@@ -20,6 +20,7 @@
         <activity android:name=".DashboardActivity" android:exported="false" />
         <activity android:name=".InvoicesActivity" android:exported="false" />
         <activity android:name=".NewInvoiceActivity" android:exported="false" />
+        <activity android:name=".NewBillActivity" android:exported="false" />
         <activity android:name=".InvoiceDetailActivity" android:exported="false" />
         <activity android:name=".CustomersActivity" android:exported="false" />
         <activity android:name=".ItemsActivity" android:exported="false" />

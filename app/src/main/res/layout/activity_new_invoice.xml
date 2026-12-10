@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/neon_black"
+    android:background="#F6F8FB"
     android:padding="16dp">
 
     <LinearLayout
@@ -10,67 +10,363 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="New Invoice"
-            android:textColor="@color/neon_blue"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
-
-        <EditText
-            android:id="@+id/etCustomer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Customer Name"
-            android:textColor="@android:color/white"
-            android:textColorHint="#8FD8FF"
-            android:layout_marginBottom="12dp" />
-
-        <EditText
-            android:id="@+id/etItemName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Item Description"
-            android:textColor="@android:color/white"
-            android:textColorHint="#8FD8FF"
-            android:layout_marginBottom="12dp" />
-
+        <!-- Top Header Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:weightSum="2"
+            android:gravity="center_vertical"
             android:layout_marginBottom="16dp">
 
-            <EditText
-                android:id="@+id/etQty"
+            <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Qty"
-                android:inputType="numberDecimal"
-                android:text="1"
-                android:textColor="@android:color/white"
-                android:textColorHint="#8FD8FF"
-                android:layout_marginEnd="8dp" />
+                android:text="New Invoice"
+                android:textColor="#14202E"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/etPrice"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/btnSaveAsDraft"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Price"
-                android:inputType="numberDecimal"
-                android:textColor="@android:color/white"
-                android:textColorHint="#8FD8FF" />
+                android:text="SAVE AS DRAFT"
+                android:textColor="#1565C0"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:padding="8dp" />
         </LinearLayout>
 
+        <!-- Card 1: Main Invoice Details -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/widget_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer Name *"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etCustomer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Start typing to select a Customer"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Invoice# *"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etInvoiceNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="INV-000001"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Order Number"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etOrderNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Order Number"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Invoice Date *"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etInvoiceDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="30 Nov 2026"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terms *"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etTerms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Due on Receipt"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Due Date"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etDueDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="30 Nov 2026"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Card 2: Salesperson & Subject -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/widget_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Salesperson"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etSalesperson"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Select or Add Salesperson"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Subject"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etSubject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="What is this invoice for?"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Card 3: Add Line Item Button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/widget_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnAddLineItem"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="+ Add Line Item"
+                android:textColor="#1565C0"
+                android:textStyle="bold"
+                android:backgroundTint="@android:color/white" />
+        </LinearLayout>
+
+        <!-- Line Item Entry Fields -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/widget_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/etItemName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Item Description"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+                <EditText
+                    android:id="@+id/etQty"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Qty"
+                    android:text="1"
+                    android:inputType="numberDecimal"
+                    android:textColor="#14202E"
+                    android:textColorHint="#9E9E9E"
+                    android:layout_marginEnd="8dp" />
+                <EditText
+                    android:id="@+id/etPrice"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Price (SAR)"
+                    android:inputType="numberDecimal"
+                    android:textColor="#14202E"
+                    android:textColorHint="#9E9E9E" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Card 4: Customer Notes & Terms -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/widget_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer Notes"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etCustomerNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Thanks for your business."
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terms &amp; Conditions"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/etTermsConditions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter terms and conditions"
+                android:textColor="#14202E"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Card 5: Attachments -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/widget_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Attachments"
+                android:textColor="#1565C0"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnUploadAttachment"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Upload File"
+                android:textColor="#1565C0"
+                android:backgroundTint="@android:color/white" />
+        </LinearLayout>
+
+        <!-- Totals Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#EAF0F8"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvSubtotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Subtotal: SAR 0.00"
+                android:textColor="#14202E" />
+
+            <TextView
+                android:id="@+id/tvVat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VAT: SAR 0.00"
+                android:textColor="#14202E" />
+
+            <TextView
+                android:id="@+id/tvTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total: SAR 0.00"
+                android:textStyle="bold"
+                android:textColor="#1565C0" />
+        </LinearLayout>
+
+        <!-- Save Invoice Button -->
         <Button
             android:id="@+id/btnSaveInvoice"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save Invoice" />
+            android:layout_height="52dp"
+            android:text="Save Invoice"
+            android:backgroundTint="#1565C0"
+            android:textColor="@android:color/white"
+            android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>

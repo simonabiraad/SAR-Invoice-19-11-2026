@@ -813,9 +813,10 @@ fun Dashboard(vm: AppVM, nav: NavHostController) {
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                val ctx = LocalContext.current
                                 QuickActionCard("New\nCustomer", Icons.Default.PersonAdd, Modifier.weight(1f)) { nav.navigate("new_customer") }
-                                QuickActionCard("New\nInvoice", Icons.Default.Receipt, Modifier.weight(1f)) { nav.navigate("new") }
-                                QuickActionCard("New\nBill", Icons.Default.RequestQuote, Modifier.weight(1f)) { showNewBill = true }
+                                QuickActionCard("New\nInvoice", Icons.Default.Receipt, Modifier.weight(1f)) { ctx.startActivity(Intent(ctx, NewInvoiceActivity::class.java)) }
+                                QuickActionCard("New\nBill", Icons.Default.RequestQuote, Modifier.weight(1f)) { ctx.startActivity(Intent(ctx, NewBillActivity::class.java)) }
                                 QuickActionCard("New\nExpense", Icons.Default.ReceiptLong, Modifier.weight(1f)) { nav.navigate("record_expense") }
                             }
                         }
@@ -823,7 +824,8 @@ fun Dashboard(vm: AppVM, nav: NavHostController) {
 
                     // Cash Flow Section
                     item {
-                        CashFlowSection(vm, nav, { showFiscalSheet = true }, { showNewBill = true })
+                        val ctx = LocalContext.current
+                        CashFlowSection(vm, nav, { showFiscalSheet = true }, { ctx.startActivity(Intent(ctx, NewBillActivity::class.java)) })
                     }
 
                     // Income and Expense Section
@@ -1372,55 +1374,10 @@ fun Invoices(vm: AppVM, nav: NavHostController, initialFilter: Int = 0) {
 
 @Composable
 fun NewInvoice(vm: AppVM, nav: NavHostController) {
-    var customer by rememberSaveable { mutableStateOf("") }
-    val lines = remember { mutableStateListOf<Line>() }
-    var name by rememberSaveable { mutableStateOf("") }
-    var qty by rememberSaveable { mutableStateOf("1") }
-    var price by rememberSaveable { mutableStateOf("") }
-    val rate = vm.db.business.vatRate
-    val sub = lines.sumOf { it.total }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("New invoice", style = MaterialTheme.typography.titleLarge)
-        OutlinedTextField(customer, { customer = it }, Modifier.fillMaxWidth(), label = { Text("Customer") }, singleLine = true)
-        if (vm.db.customers.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(vm.db.customers) { c -> AssistChip({ customer = c.name }, { Text(c.name) }) }
-        }
-        if (vm.db.items.isNotEmpty()) {
-            Text("Add from items", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(vm.db.items) { i -> AssistChip({ lines.add(Line(i.name, 1.0, i.price)) }, { Text("${i.name} · ${sar(i.price)}") }) }
-            }
-        }
-        Panel {
-            Text("Add line", fontWeight = FontWeight.Bold)
-            OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Description") }, singleLine = true)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(qty, { qty = it }, Modifier.weight(1f), label = { Text("Qty") }, singleLine = true)
-                OutlinedTextField(price, { price = it }, Modifier.weight(1f), label = { Text("Price") }, singleLine = true)
-            }
-            Spacer(Modifier.height(8.dp))
-            Button({
-                val q = qty.toDoubleOrNull(); val p = price.toDoubleOrNull()
-                if (name.isNotBlank() && q != null && p != null) { lines.add(Line(name, q, p)); name = ""; qty = "1"; price = "" }
-            }) { Text("Add line") }
-        }
-        lines.forEachIndexed { n, l ->
-            Panel {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Column { Text(l.name, fontWeight = FontWeight.Bold); Text("${l.qty} × ${sar(l.price)}") }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(sar(l.total))
-                        IconButton({ lines.removeAt(n) }) { Icon(Icons.Default.Delete, "Remove") }
-                    }
-                }
-            }
-        }
-        Panel {
-            Text("Subtotal: ${sar(sub)}")
-            Text("VAT ($rate%): ${sar(sub * rate / 100)}")
-            Text("Total: ${sar(sub * (1 + rate / 100))}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        }
-        Button({ vm.addInvoice(customer.ifBlank { "Walk-in customer" }, lines.toList()); nav.popBackStack() }, Modifier.fillMaxWidth(), enabled = lines.isNotEmpty()) { Text("Save invoice") }
+    val ctx = LocalContext.current
+    LaunchedEffect(Unit) {
+        ctx.startActivity(Intent(ctx, NewInvoiceActivity::class.java))
+        nav.popBackStack()
     }
 }
 
